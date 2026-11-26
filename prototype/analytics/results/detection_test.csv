@@ -1,0 +1,13 @@
+fault,kind,machine,description,start,detected,detected_by,detect_time,minutes_to_detect,lead_before_failure_days
+F1.1,furnace_overrun,furnace1,Day 3: operator sets an 18 min furnace cycle (need is 10 min),2026-09-03 12:10:00,True,furnace_overrun,2026-09-03 12:20:00,10,
+F1.2,furnace_overrun,furnace1,Day 8: operator sets an 18 min furnace cycle (need is 10 min),2026-09-08 12:41:00,True,furnace_overrun,2026-09-08 12:51:00,10,
+F1.3,furnace_overrun,furnace1,Day 15: operator sets an 18 min furnace cycle (need is 10 min),2026-09-15 13:43:00,True,furnace_overrun,2026-09-15 13:53:00,10,
+F1.4,furnace_overrun,furnace1,Day 22: operator sets an 18 min furnace cycle (need is 10 min),2026-09-22 14:15:00,True,furnace_overrun,2026-09-22 14:25:00,10,
+F1.5,furnace_overrun,furnace1,Day 24: operator sets an 18 min furnace cycle (need is 10 min),2026-09-24 14:46:00,True,furnace_overrun,2026-09-24 14:56:00,10,
+F1.6,furnace_overrun,furnace1,Day 29: operator sets an 18 min furnace cycle (need is 10 min),2026-09-29 12:10:00,True,furnace_overrun,2026-09-29 12:20:00,10,
+F2,bearing_wear,grinder2,Day 14-28: Grinder 2 bearing wears out; seizes on day 28 if ignored,2026-09-14 09:00:00,True,energy_drift,2026-09-18 16:00:00,6180,10.0
+F3.1,wrong_wire,coiler3,"Day 10, 11:00-13:00: 24 mm wire loaded on Coiler 3 (rated 15 mm)",2026-09-10 11:00:00,True,overload,2026-09-10 11:07:00,7,
+F3.2,wrong_wire,coiler3,"Day 23, 15:00-17:00: 24 mm wire loaded on Coiler 3 again",2026-09-23 15:00:00,True,overload,2026-09-23 15:04:00,4,
+F4,pf_drift,plant,"Day 18-30: capacitor bank ages, motor power factor drifts 0.955 -> 0.855",2026-09-18 00:00:00,True,power_factor,2026-09-22 19:00:00,6900,
+F5.1,idle_running,compressor,"Day 9, 19:00-23:30: compressor left running after the shift",2026-09-09 19:00:00,True,idle_running,2026-09-09 19:09:00,9,
+F5.2,idle_running,grinder2,"Day 25, 17:00-18:30: Grinder 2 left spinning with no job",2026-09-25 17:00:00,True,idle_running,2026-09-25 17:09:00,9,

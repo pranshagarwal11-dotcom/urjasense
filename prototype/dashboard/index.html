@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UrjaSense · Plant Energy Dashboard (Prototype)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo">Urja<span>Sense</span></div>
+  <div class="plant"><b>Pilot plant · Spring &amp; metal-parts SME</b><span class="sim-badge">SIMULATED SENSOR FEED</span><br>
+    6 machines monitored · clamp-on CT meters + edge gateway · 1-minute data</div>
+  <div class="clock"><div class="t" id="clock">09:00</div><div class="d" id="clockd">Day 1</div></div>
+</header>
+<nav>
+  <button data-tab="live" class="on">Live plant</button>
+  <button data-tab="month">Monthly energy &amp; carbon</button>
+  <button data-tab="predict">Predictive maintenance</button>
+  <button data-tab="test">Prototype test results</button>
+</nav>
+<main>
+  <!-- ============ LIVE ============ -->
+  <section class="tab on" id="tab-live">
+    <div class="grid kpis">
+      <div class="card kpi"><div class="lbl">Today's energy</div><div class="val" id="k-kwh">0 kWh</div><div class="sub" id="k-kwh-sub">baseline at this hour: –</div></div>
+      <div class="card kpi"><div class="lbl">kWh per tonne (today)</div><div class="val" id="k-sec" style="color:var(--green)">–</div><div class="sub">baseline 150 kWh/t</div></div>
+      <div class="card kpi"><div class="lbl">Power factor (last hour)</div><div class="val" id="k-pf" style="color:var(--blue)">–</div><div class="sub">alert below 0.92</div></div>
+      <div class="card kpi"><div class="lbl">CO₂ today</div><div class="val" id="k-co2" style="color:var(--amber)">0 kg</div><div class="sub">grid factor 0.71 kg/kWh</div></div>
+      <div class="card kpi"><div class="lbl">Saved today vs baseline</div><div class="val" id="k-rs" style="color:var(--green)">₹0</div><div class="sub" id="k-rs-sub">at ₹8/kWh</div></div>
+    </div>
+    <div class="live-wrap">
+      <div>
+        <div class="grid machines" id="machines"></div>
+        <div class="card chart-card">
+          <h3>Plant power, last 2 hours (kW)</h3>
+          <canvas id="c-live" height="140"></canvas>
+          <div class="legend"><span><i style="background:var(--green)"></i>Total plant kW</span><span><i style="background:var(--red)"></i>Furnace</span><span><i style="background:var(--amber)"></i>Coilers</span></div>
+        </div>
+        <div class="controls">
+          <span class="lbl">Speed</span>
+          <button class="btn" data-speed="1">60×</button>
+          <button class="btn on" data-speed="5">300×</button>
+          <button class="btn" data-speed="15">900×</button>
+          <button class="btn" id="pause">Pause</button>
+          <span class="lbl" style="margin-left:14px">Test a leak</span>
+          <button class="btn inject" data-inject="furnace">Furnace override (18 min)</button>
+          <button class="btn inject" data-inject="wire">24 mm wire on Coiler 3</button>
+          <button class="btn inject" data-inject="bearing">Grinder 2 bearing wear</button>
+          <button class="btn inject" data-inject="idle">Grinder 2 spinning, no job</button>
+          <button class="btn inject" data-inject="pf">Capacitor ageing</button>
+        </div>
+        <div id="status" class="status">Click a "Test a leak" button: the alert shows here, on the phone (right) and as a pop-up.</div>
+      </div>
+      <div class="phone-col">
+        <div class="phone">
+          <div class="wa-top"><div class="av">U</div><div><div class="n">UrjaSense Alerts</div><div class="s">WhatsApp · plant owner &amp; operator</div></div></div>
+          <div class="wa-body" id="wa"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MONTH ============ -->
+  <section class="tab print" id="tab-month">
+    <div class="grid kpis" id="month-kpis"></div>
+    <div class="grid two" style="margin-top:14px">
+      <div class="card"><h3>Daily energy: baseline month vs month with UrjaSense</h3><canvas id="c-daily" height="230"></canvas>
+        <div class="legend"><span><i style="background:var(--red)"></i>Baseline (before fixes)</span><span><i style="background:var(--green)"></i>With UrjaSense</span></div></div>
+      <div class="card"><h3>Where the saving came from (kWh / month)</h3><canvas id="c-split" height="230"></canvas>
+        <div class="legend" id="split-legend"></div></div>
+    </div>
+    <div class="grid two" style="margin-top:14px">
+      <div class="card"><h3>Machine-wise energy</h3><table id="t-machines"></table></div>
+      <div class="card"><h3>Buyer carbon report &amp; payback</h3>
+        <div id="carbon"></div>
+        <div class="controls"><button class="btn" id="dl-csv">Download carbon report (CSV)</button><button class="btn" onclick="window.print()">Print / save as PDF</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PREDICT ============ -->
+  <section class="tab" id="tab-predict">
+    <div class="grid two">
+      <div class="card"><h3>Grinder 2 · predicted bearing-failure risk (test month, nobody acts)</h3><canvas id="c-risk" height="240"></canvas>
+        <div class="legend"><span><i style="background:var(--amber)"></i>ML failure risk (within 7 days)</span><span><i style="background:var(--blue)"></i>Vibration mm/s</span><span><i style="background:var(--red)"></i>Bearing would seize</span></div></div>
+      <div class="card"><h3>How the model works</h3><div id="model-info"></div></div>
+    </div>
+    <div class="card" style="margin-top:14px"><h3>Machine health now (live)</h3><div id="health"></div></div>
+  </section>
+
+  <!-- ============ TEST ============ -->
+  <section class="tab" id="tab-test">
+    <div class="grid four" id="test-kpis"></div>
+    <div class="card" style="margin-top:14px"><h3>Fault-injection test: 12 leaks injected into a simulated month</h3><table id="t-detect"></table></div>
+    <div class="card" style="margin-top:14px"><h3>The original plant (baseline month) through UrjaSense</h3><div id="baseline-flags"></div></div>
+  </section>
+
+  <div class="note-sim">Prototype note: readings are produced by the UrjaSense plant simulator (machine parameters from the founder's 20 months running a spring plant). The detection rules, edge furnace cut-off logic, failure model and reports are the real prototype code. Next step: the same code on clamp-on sensor data at a pilot plant.</div>
+</main>
+<div class="toast" id="toast"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+{
+  "note": "All figures come from SIMULATED plant data (author's plant parameters). Not a field trial.",
+  "kpis": {
+    "baseline": {
+      "kwh": 1500.2,
+      "by_machine_kwh": {
+        "furnace1": 701.8,
+        "coiler1": 0.0,
+        "coiler3": 300.4,
+        "autocoiler": 149.7,
+        "grinder2": 200.1,
+        "compressor": 148.1
+      },
+      "tonnes": 10.0,
+      "sec_kwh_per_t": 150.0,
+      "avg_pf": 0.829,
+      "co2_t": 1.065,
+      "cost_rs": 12001
+    },
+    "after_clean": {
+      "kwh": 796.4,
+      "by_machine_kwh": {
+        "furnace1": 350.7,
+        "coiler1": 89.8,
+        "coiler3": 60.1,
+        "autocoiler": 109.9,
+        "grinder2": 100.1,
+        "compressor": 85.8
+      },
+      "tonnes": 10.0,
+      "sec_kwh_per_t": 79.6,
+      "avg_pf": 0.974,
+      "co2_t": 0.565,
+      "cost_rs": 6371
+    },
+    "after_faults_no_action": {
+      "kwh": 829.3,
+      "by_machine_kwh": {
+        "furnace1": 354.3,
+        "coiler1": 89.7,
+        "coiler3": 71.8,
+        "autocoiler": 109.9,
+        "grinder2": 110.6,
+        "compressor": 93.0
+      },
+      "tonnes": 10.0,
+      "sec_kwh_per_t": 82.9,
+      "avg_pf": 0.96,
+      "co2_t": 0.589,
+      "cost_rs": 6634
+    },
+    "with_urjasense": {
+      "kwh": 800.7,
+      "by_machine_kwh": {
+        "furnace1": 351.1,
+        "coiler1": 89.8,
+        "coiler3": 62.1,
+        "autocoiler": 109.9,
+        "grinder2": 101.3,
+        "compressor": 86.5
+      },
+      "tonnes": 10.0,
+      "sec_kwh_per_t": 80.1,
+      "avg_pf": 0.969,
+      "co2_t": 0.568,
+      "cost_rs": 6405
+    }
+  },
+  "savings_vs_baseline": {
+    "kwh_per_month": 699.5,
+    "pct": 46.6,
+    "sec_change_pct": -46.6,
+    "rs_per_month": 5596,
+    "co2_t_per_year": 5.96,
+    "payback_months": 5.8
+  },
+  "detection_test": {
+    "faults_injected": 12,
+    "faults_detected": 12,
+    "detection_rate_pct": 100.0,
+    "false_alerts_clean_month": 0,
+    "ml_false_risk_days_clean_month": 0,
+    "unmatched_alerts_fault_month": 0,
+    "energy_fault_month_no_action_kwh": 829.3,
+    "energy_fault_month_with_action_kwh": 800.7,
+    "energy_avoided_by_alerts_kwh": 28.6
+  },
+  "bearing_wear": {
+    "fault_start": "2026-09-14 09:00",
+    "would_seize": "2026-09-28 15:00",
+    "first_rule_alert": "2026-09-18 16:00:00",
+    "first_ml_alert": "2026-09-21 19:05:00",
+    "ml_lead_days": 6.8
+  },
+  "baseline_month_flags": {
+    "furnace_overrun": 468,
+    "overload": 27,
+    "vibration": 26,
+    "power_factor": 9
+  },
+  "baseline_first_flag_by_kind": {
+    "furnace_overrun": "2026-09-01 09:10:00",
+    "power_factor": "2026-09-01 19:00:00",
+    "overload": "2026-09-01 15:42:00",
+    "vibration": "2026-09-01 09:41:00"
+  },
+  "ml_model": {
+    "train_rows": 50670,
+    "test_rows": 12564,
+    "test_histories": 400,
+    "roc_auc": 0.984,
+    "precision": 0.924,
+    "recall": 0.844
+  },
+  "normal_bands_week1": {
+    "furnace1": {
+      "median_kw": 4.494,
+      "sigma_kw": 0.133
+    },
+    "coiler1": {
+      "median_kw": 2.162,
+      "sigma_kw": 0.062
+    },
+    "coiler3": {
+      "median_kw": 1.849,
+      "sigma_kw": 0.051
+    },
+    "autocoiler": {
+      "median_kw": 0.704,
+      "sigma_kw": 0.021
+    },
+    "grinder2": {
+      "median_kw": 0.77,
+      "sigma_kw": 0.024
+    },
+    "compressor": {
+      "median_kw": 2.194,
+      "sigma_kw": 0.072
+    }
+  }
+}

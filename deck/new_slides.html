@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Inter,Arial,sans-serif;color:#e8f0f8}
+.s{width:1280px;height:720px;background:#0b1d2e;position:relative;overflow:hidden;page-break-after:always;border-left:12px solid #3ccf5a;padding:40px 56px 0 54px}
+.k{color:#3ccf5a;font-weight:700;font-size:16px;letter-spacing:.4px}
+h1{font-size:38px;margin:8px 0 22px;font-weight:800}
+.foot{position:absolute;left:54px;bottom:22px;font-size:13px;color:#8aa0b6}
+.pn{position:absolute;right:56px;bottom:22px;font-size:13px;color:#8aa0b6}
+.src{position:absolute;right:140px;bottom:22px;font-size:12px;color:#8aa0b6}
+.card{background:#14304b;border-radius:14px;padding:16px 18px}
+.row{display:flex;gap:18px}
+img{display:block}
+ul{margin:0;padding:0;list-style:none}
+li{font-size:15px;line-height:1.35;margin:0 0 9px;padding-left:26px;position:relative;color:#d5e1ec}
+li b{color:#fff}
+li::before{content:"✔";position:absolute;left:0;top:0;color:#3ccf5a;font-weight:800}
+li.p::before{content:"●";color:#f5b02e;font-size:13px;top:1px}
+.t{color:#3ccf5a;font-weight:700;font-size:15px;margin-bottom:10px}
+.kp{flex:1;background:#14304b;border-radius:14px;padding:14px 16px}
+.kp .v{font-size:30px;font-weight:800}.kp .l{font-size:13px;color:#9fb3c8;margin-top:2px}
+.g{color:#3ccf5a}.a{color:#f5b02e}.bl{color:#4cb3ff}.r{color:#f25c5c}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{padding:7px 8px;border-bottom:1px solid #24486a;text-align:left}
+th{color:#9fb3c8;font-size:12px;text-transform:uppercase;font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.tag{background:rgba(60,207,90,.18);color:#3ccf5a;border-radius:10px;padding:2px 8px;font-size:11px;font-weight:800}
+.links{display:flex;gap:14px;margin-top:14px}
+.links div{flex:1;border:1.5px solid #3ccf5a;border-radius:10px;padding:9px 12px;font-size:13.5px;color:#d5e1ec}
+.links b{color:#3ccf5a}
+p{margin:0 0 8px;font-size:14.5px;line-height:1.4;color:#d5e1ec}
+</style></head><body>
+
+<!-- ===== 12 ===== -->
+<div class="s">
+  <div class="k">PHASE 2 · PROTOTYPE BUILT</div>
+  <h1>UrjaSense works end to end today</h1>
+  <div class="row">
+    <div style="width:690px">
+      <img src="../screenshots/03_overload_24mm_wire_alert.png" style="width:690px;border-radius:10px;border:2px solid #24486a">
+      <div style="font-size:12px;color:#9fb3c8;margin-top:6px">Live dashboard: 24 mm wire loaded on the 15 mm coiler → overload alert on WhatsApp in 5 min (Hinglish + English)</div>
+      <div class="links">
+        <div><b>Demo video</b><br>3.5 min, real plant clips + live run</div>
+        <div><b>Live dashboard</b><br>runs in any browser, no install</div>
+        <div><b>Source code</b><br>Python engine · web app · ESP32</div>
+      </div>
+    </div>
+    <div class="card" style="flex:1">
+      <div class="t">What is built</div>
+      <ul>
+        <li><b>Plant simulator</b>: 6 machines, 1-minute kW, A, PF, furnace temp, vibration</li>
+        <li><b>Edge furnace guard</b>: cuts the heater at 10 + 1 min, works offline</li>
+        <li><b>Detection rules</b>: overload, idle running, energy drift vs week-1 normal, vibration, power factor</li>
+        <li><b>ML failure prediction</b>: gradient boosting, bearing risk 7 days ahead</li>
+        <li><b>WhatsApp alerts</b> (Twilio API) with “Mark done” saving log</li>
+        <li><b>Reports</b>: Excel monthly report + buyer carbon PDF (Scope 2)</li>
+        <li class="p"><b>ESP32 + PZEM-004T firmware</b> written; field test in the pilot</li>
+      </ul>
+      <p style="font-size:12.5px;color:#9fb3c8;margin-top:10px">Python · pandas · scikit-learn · HTML/JS · Arduino C++ · MQTT</p>
+    </div>
+  </div>
+  <div class="foot">UrjaSense &nbsp;|&nbsp; Pransh Agarwal &nbsp;|&nbsp; IIM Sambalpur</div><div class="pn">12 / 15</div>
+</div>
+
+<!-- ===== 13 ===== -->
+<div class="s">
+  <div class="k">PROTOTYPE TEST</div>
+  <h1>12 of 12 injected leaks caught, 0 false alerts</h1>
+  <div class="row" style="margin-bottom:16px">
+    <div class="kp"><div class="v g">12 / 12</div><div class="l">leaks injected into a simulated month, all detected</div></div>
+    <div class="kp"><div class="v bl">0</div><div class="l">false alerts in a clean simulated month</div></div>
+    <div class="kp"><div class="v a">≤ 10 min</div><div class="l">furnace over-run, wrong wire, idle running</div></div>
+    <div class="kp"><div class="v g">7–10 days</div><div class="l">bearing warning before it would seize</div></div>
+  </div>
+  <div class="row">
+    <div class="card" style="width:560px">
+      <table>
+        <tr><th>Leak injected</th><th class="n">Count</th><th>Caught by</th><th class="n">Time to detect</th></tr>
+        <tr><td>Furnace cycle set to 18 min</td><td class="n">6</td><td>edge cut-off</td><td class="n">at 11 min</td></tr>
+        <tr><td>24 mm wire on 15 mm coiler</td><td class="n">2</td><td>overload</td><td class="n">4–7 min</td></tr>
+        <tr><td>Machine left running / no job</td><td class="n">2</td><td>idle running</td><td class="n">9 min</td></tr>
+        <tr><td>Capacitor bank ageing</td><td class="n">1</td><td>power factor</td><td class="n">4.8 days*</td></tr>
+        <tr><td>Grinder bearing wear</td><td class="n">1</td><td>drift rule / ML</td><td class="n">10 / 6.8 d early</td></tr>
+      </table>
+      <p style="font-size:12px;color:#9fb3c8;margin-top:10px">* PF drifts slowly; alert fires once it crosses 0.92. Original plant (baseline month) run through the same rules: all four leaks on slide 3 flagged on day 1. ML model held-out test: ROC-AUC 0.98, precision 92%, recall 84%.</p>
+    </div>
+    <div class="card" style="flex:1;padding:10px">
+      <img src="../prototype/analytics/results/chart_grinder_risk.png" style="width:100%;border-radius:8px">
+    </div>
+  </div>
+  <div class="foot">UrjaSense &nbsp;|&nbsp; Pransh Agarwal &nbsp;|&nbsp; IIM Sambalpur</div>
+  <div class="src">Source: prototype test run (simulated plant data); results/detection_test.csv</div><div class="pn">13 / 15</div>
+</div>
+
+<!-- ===== 14 ===== -->
+<div class="s">
+  <div class="k">RESULTS &amp; WHAT THE PILOT MUST PROVE</div>
+  <h1>Same output, ~47% less power, payback under 6 months</h1>
+  <div class="row">
+    <div class="card" style="width:520px;padding:10px;align-self:flex-start"><img src="../prototype/analytics/results/chart_baseline_vs_after.png" style="width:100%;border-radius:8px"></div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:14px">
+      <div class="row">
+        <div class="kp"><div class="v g">150 → 80</div><div class="l">kWh per tonne of springs</div></div>
+        <div class="kp"><div class="v a">5.96 t</div><div class="l">CO₂ avoided per year</div></div>
+        <div class="kp"><div class="v g">₹5,596</div><div class="l">saved per month · payback 5.8 mo</div></div>
+      </div>
+      <div class="card">
+        <div class="t">Real vs simulated, stated plainly</div>
+        <p><b>Real:</b> the four leaks and the ~1,500 → ~800 kWh/month baseline come from my 20 months running the plant (electricity records), and the factory clips in the demo.</p>
+        <p><b>Simulated:</b> the 1-minute machine readings and the 12 test faults. The detection code, ML model and reports are real and run unchanged on sensor data.</p>
+      </div>
+      <div class="card">
+        <div class="t">Pilot plan (months 0–6): one spring plant</div>
+        <p>Fit 3 clamp-on meters + furnace probe + ESP32 (₹14,500 kit, slide 10) → 1 week baseline → go live. Success = kWh/tonne verified against monthly bills and output, alert precision ≥ 80%, payback ≤ 6 months. Then 10 plants via industry associations.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot">UrjaSense &nbsp;|&nbsp; Pransh Agarwal &nbsp;|&nbsp; IIM Sambalpur</div><div class="pn">14 / 15</div>
+</div>
+</body></html>
