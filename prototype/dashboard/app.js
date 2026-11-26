@@ -172,7 +172,7 @@ function alert_(machine, kind, sev, en, hi, act, cooldown, fault, doneLbl) {
 S.dayIndex = 0;
 
 const INJECT_KINDS = {furnace: ["furnace_overrun"], wire: ["overload"], bearing: ["energy_drift", "vibration"], idle: ["idle_running"], pf: ["power_factor"]};
-function setStatus(html, cls) { const s = document.getElementById("status"); s.innerHTML = html; s.className = "status " + (cls || ""); }
+function setStatus(html, cls) { const s = document.getElementById("status"); if (!s) return; s.innerHTML = html; s.className = "status " + (cls || ""); }
 function pushMsg(a) {
   setStatus(`⚡ <b>${a.t} · Alert:</b> ${a.hi}<br><span style="color:var(--muted)">${a.en}</span>` + (a.fault ? ` <span style="color:var(--green)">→ press “Mark done” on the phone</span>` : ""), "alert");
   Object.entries(INJECT_KINDS).forEach(([k, kinds]) => { if (kinds.includes(a.kind)) { const b = document.querySelector(`[data-inject=${k}]`); b.classList.remove("armed"); b.classList.add("caught"); setTimeout(() => b.classList.remove("caught"), 6000); } });
